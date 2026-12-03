@@ -75,7 +75,7 @@ module.exports = merge(
         finalLoader: {
             type: 'miniCssExtrac',
         },
-        // purge: true,
+        purge: true, // ucinne jen s --env purge
     }),
     loaders.styleLess({
         exclude: [
@@ -89,7 +89,7 @@ module.exports = merge(
         finalLoader: {
             type: 'miniCssExtrac',
         },
-        // purge: true,
+        purge: true, // ucinne jen s --env purge
     }),
     loaders.styleScss({
         exclude: [
@@ -103,7 +103,7 @@ module.exports = merge(
         finalLoader: {
             type: 'miniCssExtrac',
         },
-        // purge: true,
+        purge: true, // ucinne jen s --env purge
     }),
     loaders.imageMinimizer(),
     // loaders.imageMin(),
