@@ -1,11 +1,2 @@
-$font-icons: (
-    'alert',
-    'archive',
-    'book'
-);
-
-$icons: (
-    'bag',
-    'call',
-    'email'
-);
+// seznam SVG ikon generuje webpack/script/generateIconsScss.js
+@forward '@temp/webpack/scss/iconSvg';

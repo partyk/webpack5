@@ -4,6 +4,7 @@
 const ImageMinimizerPlugin = require('image-minimizer-webpack-plugin');
 
 const config = require('./../config/webpack.config');
+const hasEnv = require('./../libs/hasEnv');
 
 module.exports = ({
     include,
@@ -45,6 +46,8 @@ module.exports = ({
                             ['gifsicle', {interlaced: true}],
                             ['jpegtran', {progressive: true}],
                             ['optipng', {optimizationLevel: 5}],
+                            // ztratova komprese PNG, jen s --env pngquant
+                            ...(hasEnv('pngquant') ? [['pngquant', {quality: [0.6, 0.8]}]] : []),
                             // Svgo configuration here https://github.com/svg/svgo#configuration
                             [
                                 'svgo',

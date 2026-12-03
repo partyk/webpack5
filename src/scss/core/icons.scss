@@ -5,13 +5,9 @@
  */
 
 @use "../variables/index" as *;
+// ikonovy font generuje webpack/script/generateFontIcons.js
+@use "@temp/webpack/fonts/icons/icons";
 
-
-@each $icon in $font-icons {
-    .icon-#{$icon}::before {
-        icon-font: url('./../../icons/#{$icon}.svg');
-    }
-}
 
 @each $icon in $icons {
     .icon-svg-#{$icon} {

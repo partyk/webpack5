@@ -11,7 +11,8 @@
       "@src/*": ["./src/*"],
       "@js/*": ["./src/js/*"],
       "@scss/*": ["./src/scss/*"],
-      "@images/*": ["./src/images/*"]
+      "@images/*": ["./src/images/*"],
+      "@temp/*": ["./temp/*"]
     }
   }
 }

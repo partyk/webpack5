@@ -1,12 +1,14 @@
+const fs = require('fs');
+const path = require('path');
 const config = require('./../config/webpack.config');
 const createDirectory = require('./modules/createDirectory');
-const deleteDirectoryRecursive = require('./modules/deleteDirectoryRecursive');
 
-const listDirectoryPaths = [
-    config.path.temp,
-];
+// --all smaze i webpack cache
+const removeAll = process.argv.includes('--all');
+const keep = removeAll ? [] : ['cache'];
 
-// smazu temp/webpack
-deleteDirectoryRecursive(config.path.temp);
-// pripravim si adresare v temp/webpack
-listDirectoryPaths.forEach(path => createDirectory(path));
+createDirectory(config.path.temp);
+
+fs.readdirSync(config.path.temp)
+    .filter(name => !keep.includes(name))
+    .forEach(name => fs.rmSync(path.join(config.path.temp, name), {recursive: true, force: true}));

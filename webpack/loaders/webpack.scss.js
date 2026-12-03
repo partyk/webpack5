@@ -19,6 +19,8 @@ module.exports = ({
     include,
     exclude,
     finalLoader,
+    purge,
+    postcssOptions,
 } = {}) => ({
     plugins: [
         plugins.miniCssExtract(),
@@ -49,7 +51,7 @@ module.exports = ({
                         }
                     },
                      */
-                    loader.postCSS(),
+                    loader.postCSS({purge, postcssOptions}),
                     {
                         loader: 'sass-loader',
                         options: {

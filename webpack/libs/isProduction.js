@@ -1,3 +1,3 @@
-const argv = require('minimist')(process.argv.slice(2));
+const hasEnv = require('./hasEnv');
 
-module.exports = argv.env === 'production';
+module.exports = hasEnv('production');

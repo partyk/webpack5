@@ -22,6 +22,7 @@ module.exports = merge(
                 '@js': path.resolve(config.path.root, 'src', 'js'),
                 '@scss': path.resolve(config.path.root, 'src', 'scss'),
                 '@images': path.resolve(config.path.root, 'src', 'images'),
+                '@temp': path.resolve(config.path.root, 'temp'),
                 '@node_modules': path.resolve(config.path.root, 'node_modules'),
             },
         },
@@ -31,11 +32,18 @@ module.exports = merge(
             clean: true,
         },
         plugins: [
+            plugins.define({
+                // feature flags pro Vue 3
+                __VUE_OPTIONS_API__: true,
+                __VUE_PROD_DEVTOOLS__: false,
+                __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false,
+            }),
             plugins.clean(),
             plugins.copy(),
             plugins.miniCssExtract(),
             // plugins.imageMin(),
             plugins.webpackBar(),
+            // plugins.manifest(),
             plugins.ESLint({
                 failOnError: process.env.NODE_ENV === 'production',
                 // configType: 'eslintrc',
@@ -67,6 +75,7 @@ module.exports = merge(
         finalLoader: {
             type: 'miniCssExtrac',
         },
+        purge: true, // ucinne jen s --env purge
     }),
     loaders.styleLess({
         exclude: [
@@ -80,6 +89,7 @@ module.exports = merge(
         finalLoader: {
             type: 'miniCssExtrac',
         },
+        purge: true, // ucinne jen s --env purge
     }),
     loaders.styleScss({
         exclude: [
@@ -93,6 +103,7 @@ module.exports = merge(
         finalLoader: {
             type: 'miniCssExtrac',
         },
+        purge: true, // ucinne jen s --env purge
     }),
     loaders.imageMinimizer(),
     // loaders.imageMin(),

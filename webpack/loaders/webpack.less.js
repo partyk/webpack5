@@ -18,6 +18,8 @@ module.exports = ({
     include,
     exclude,
     finalLoader,
+    purge,
+    postcssOptions,
 } = {}) => ({
     plugins: [
         plugins.miniCssExtract(),
@@ -40,7 +42,7 @@ module.exports = ({
                             sourceMap: config.isDevelop,
                         },
                     },
-                    loader.postCSS(),
+                    loader.postCSS({purge, postcssOptions}),
                     {
                         loader: 'less-loader',
                         options: {
