@@ -4,15 +4,10 @@ const createDirectory = (path) => {
         return;
     }
 
-    fs.mkdir(path, {
+    fs.mkdirSync(path, {
         recursive: true,
-    }, error => {
-        if (error) {
-            throw new Error(error);
-        } else {
-            console.log(`Directory ${path} was created.`);
-        }
     });
+    console.log(`Directory ${path} was created.`);
 };
 
 module.exports = createDirectory;
