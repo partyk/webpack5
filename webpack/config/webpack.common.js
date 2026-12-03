@@ -46,7 +46,6 @@ module.exports = merge(
             // plugins.manifest(),
             plugins.ESLint({
                 failOnError: process.env.NODE_ENV === 'production',
-                // configType: 'eslintrc',
                 extensions: [
                     '.js',
                     '.vue',
