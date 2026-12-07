@@ -4,7 +4,7 @@ module.exports = ({include, exclude} = {}) => ({
     output: {
         filename: 'js/[name].js',
         publicPath: config.path.publicPathAssets, // set path to chunks
-        chunkFilename: 'js/chunks/[name].[contenthash].chunk.js'
+        chunkFilename: 'js/chunks/[name].[contenthash].chunk.js',
     },
     module: {
         rules: [
@@ -12,8 +12,8 @@ module.exports = ({include, exclude} = {}) => ({
                 test: /\.js(x)?$/,
                 include,
                 exclude,
-                use: ['babel-loader']
-            }
-        ]
-    }
+                use: ['babel-loader'],
+            },
+        ],
+    },
 });

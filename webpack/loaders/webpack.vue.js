@@ -9,12 +9,12 @@ module.exports = ({include, exclude} = {}) => ({
                 include,
                 exclude,
                 loader: 'vue-loader',
-                options: {}
-            }
-        ]
+                options: {},
+            },
+        ],
     },
     plugins: [
         // make sure to include the plugin!
-        new VueLoaderPlugin()
-    ]
+        new VueLoaderPlugin(),
+    ],
 });

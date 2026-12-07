@@ -3,7 +3,7 @@ const {merge} = require('webpack-merge');
 const common = require('./webpack.common');
 const {fileCache} = require('./webpack.cache');
 // plugins
-const plugins = require('./../plugins/index');
+// const plugins = require('./../plugins/index');
 
 console.log(fileCache);
 

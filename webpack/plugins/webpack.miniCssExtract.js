@@ -5,6 +5,6 @@ module.exports = (options = {}) => {
         filename: 'css/[name].css',
         chunkFilename: 'css/chunks/[id].[contenthash].css',
         ignoreOrder: false, // Enable to remove warnings about conflicting order,
-        ...options
+        ...options,
     });
 };

@@ -18,7 +18,7 @@ module.exports = (options = {}) => {
                 query: ['defaults', 'ie 8'],
             },
         },
-        ...options
+        ...options,
     };
     return cssnano(options);
 };

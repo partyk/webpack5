@@ -5,11 +5,11 @@ const {merge} = require('webpack-merge');
 
 module.exports = (options = {}) => {
     options = merge({
-            patterns: [{
-                from: config.dir.src + '/images',
-                to: 'images',
-            }],
-        },
-        options);
+        patterns: [{
+            from: config.dir.src + '/images',
+            to: 'images',
+        }],
+    },
+    options);
     return new CopyPlugin(options);
 };

@@ -5,7 +5,7 @@ const {fileCache} = require('./webpack.cache');
 // loader
 const common = require('./webpack.common');
 // plugins
-const plugins = require('./../plugins/index');
+// const plugins = require('./../plugins/index');
 
 
 module.exports = merge(common, {

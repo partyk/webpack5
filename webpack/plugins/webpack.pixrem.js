@@ -3,9 +3,9 @@ const pixrem = require('pixrem');
 module.exports = (options = {}) => {
     options = {
         ...{
-            rootValue: 10
+            rootValue: 10,
         },
-        ...options
+        ...options,
     };
     return pixrem(options);
 };

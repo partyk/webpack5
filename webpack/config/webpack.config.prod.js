@@ -1,7 +1,6 @@
 const path = require('node:path');
 const pkg = require('./../../package.json');
-// eslint-disable-next-line no-path-concat
-const rootDir = path.resolve(__dirname + './../../');
+const rootDir = path.resolve(__dirname, '../..');
 
 const config = {
     pkg,

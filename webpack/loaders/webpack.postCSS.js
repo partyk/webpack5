@@ -26,7 +26,6 @@ module.exports = ({purge = false, postcssOptions = {}} = {}) => ({
                 // plugins.discardDuplicates(),
                 plugins.pixrem(),
                 ...(purge && hasEnv('purge') ? getPurgePlugins() : []),
-                'autoprefixer',
                 'postcss-preset-env',
                 ...(config.isProduction ? [plugins.cssnano()] : []),
             ],

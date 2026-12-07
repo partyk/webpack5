@@ -28,7 +28,7 @@ module.exports = merge(
         },
         output: {
             path: path.resolve(config.path.assets),
-            publicPath: path.resolve(config.path.publicPathAssets),
+            publicPath: config.path.publicPathAssets,
             clean: true,
         },
         plugins: [
@@ -38,7 +38,6 @@ module.exports = merge(
                 __VUE_PROD_DEVTOOLS__: false,
                 __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false,
             }),
-            plugins.clean(),
             plugins.copy(),
             plugins.miniCssExtract(),
             // plugins.imageMin(),

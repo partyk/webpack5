@@ -11,6 +11,6 @@ try {
 }
 
 module.exports = merge({
-    isProduction: isProduction,
+    isProduction,
     isDevelop: !isProduction,
 }, configProd, configLocal);
